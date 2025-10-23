@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">Login</button>
+                        <button class="tab-btn" data-tab="register">Register</button>
+                    </div>
+                    
+                    <div id="loginForm" class="auth-form active">
+                        <h2>Welcome Back</h2>
+                        <form id="loginFormElement">
+                            <div class="form-group">
+                                <input type="text" id="loginUsername" placeholder="Username" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="password" id="loginPassword" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Login</button>
+                        </form>
+                    </div>
+                    
+                    <div id="registerForm" class="auth-form">
+                        <h2>Create Account</h2>
+                        <form id="registerFormElement">
+                            <div class="form-group">
+                                <input type="text" id="registerUsername" placeholder="Username" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="registerEmail" placeholder="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="password" id="registerPassword" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard" class="dashboard hidden">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-wallet"></i>
+                        <span>Budget Tracker</span>
+                    </div>
+                    <div class="header-actions">
+                        <button id="colorThemeBtn" class="btn-icon">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button id="logoutBtn" class="btn-icon">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Financial Summary Cards -->
+                <section class="summary-cards">
+                    <div class="card income-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Income</h3>
+                            <p class="amount" id="totalIncome">$0.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card expense-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Expenses</h3>
+                            <p class="amount" id="totalExpenses">$0.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card balance-card">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Net Balance</h3>
+                            <p class="amount" id="netBalance">$0.00</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <button id="addIncomeBtn" class="action-btn income">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Income</span>
+                    </button>
+                    <button id="addExpenseBtn" class="action-btn expense">
+                        <i class="fas fa-minus"></i>
+                        <span>Add Expense</span>
+                    </button>
+                    <button id="addBudgetBtn" class="action-btn budget">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Set Budget</span>
+                    </button>
+                </section>
+
+                <!-- Content Tabs -->
+                <section class="content-tabs">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="transactions">Recent Transactions</button>
+                        <button class="tab-btn" data-tab="budgets">Budget Planning</button>
+                        <button class="tab-btn" data-tab="reports">Financial Reports</button>
+                    </div>
+
+                    <!-- Transactions Tab -->
+                    <div id="transactionsTab" class="tab-content active">
+                        <div class="transactions-header">
+                            <h3>Recent Transactions</h3>
+                            <button id="viewAllTransactionsBtn" class="btn-secondary">View All</button>
+                        </div>
+                        <div id="transactionsList" class="transactions-list">
+                            <!-- Transactions will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Budgets Tab -->
+                    <div id="budgetsTab" class="tab-content">
+                        <div class="budgets-header">
+                            <h3>Budget Categories</h3>
+                            <button id="addBudgetCategoryBtn" class="btn-primary">Add Category</button>
+                        </div>
+                        <div id="budgetsList" class="budgets-list">
+                            <!-- Budget categories will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="reportsTab" class="tab-content">
+                        <div class="reports-header">
+                            <h3>Financial Reports</h3>
+                            <div class="report-filters">
+                                <select id="reportPeriod">
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="year">This Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="reports-content">
+                            <div class="chart-container">
+                                <canvas id="incomeExpenseChart"></canvas>
+                            </div>
+                            <div class="category-breakdown">
+                                <h4>Expense Categories</h4>
+                                <div id="categoryBreakdown" class="category-list">
+                                    <!-- Category breakdown will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Transaction Modal -->
+        <div id="transactionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="transactionModalTitle">Add Transaction</h3>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="transactionType" required>
+                            <option value="INCOME">Income</option>
+                            <option value="EXPENSE">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="transactionAmount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="transactionCategory" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="transactionDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelTransaction">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Budget Category Modal -->
+        <div id="budgetModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Budget Category</h3>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="budgetForm">
+                    <div class="form-group">
+                        <label>Category Name</label>
+                        <input type="text" id="budgetCategoryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget Limit</label>
+                        <input type="number" id="budgetLimit" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBudget">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Budget</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "personal-finance-app",
+  "version": "1.0.0",
+  "description": "Personal Finance Management Web Application",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js",
+    "backend": "mvn spring-boot:run",
+    "setup": "npm install && mvn clean install"
+  },
+  "keywords": [
+    "finance",
+    "budget",
+    "expense-tracker",
+    "java",
+    "spring-boot",
+    "javascript"
+  ],
+  "author": "Finance App Team",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
